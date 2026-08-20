@@ -1,0 +1,30 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+}
+
+.sprig {
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  color: var(--olive);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spigTopLeft {
+  top: -14px;
+  left: -18px;
+}
+
+.spigBottomRight {
+  bottom: -16px;
+  right: -18px;
+}
+
+@media (max-width: 760px) {
+  .sprig {
+    display: none;
+  }
+}

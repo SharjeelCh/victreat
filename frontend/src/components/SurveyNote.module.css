@@ -1,0 +1,134 @@
+.note {
+  position: relative;
+  max-width: 540px;
+  margin: 44px auto;
+  padding: 36px 30px 34px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  color: var(--ink);
+}
+
+.note::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed var(--border-soft);
+  pointer-events: none;
+}
+
+.emblemIdle,
+.emblemLoading,
+.emblemEmpty,
+.emblemError {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 16px;
+}
+
+.emblemIdle {
+  color: var(--olive);
+  opacity: 0.75;
+}
+
+.emblemLoading {
+  color: var(--olive);
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+.emblemEmpty {
+  color: var(--ink-faded);
+}
+
+.emblemError {
+  color: var(--rust);
+}
+
+.label {
+  font-family: var(--font-note);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+
+.message {
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--olive-deep);
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  animation: blink 1.2s infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.retry {
+  margin-top: 22px;
+  font-family: var(--font-note);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 var(--ink-faded);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.15s ease;
+}
+
+.retry:hover {
+  background: var(--parchment-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink-faded);
+}
+
+.retry:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}

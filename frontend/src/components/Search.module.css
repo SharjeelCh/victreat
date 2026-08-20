@@ -1,0 +1,94 @@
+.form {
+  position: relative;
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.label {
+  display: block;
+  font-family: var(--font-note);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-body);
+  font-size: 1.02rem;
+  color: var(--ink);
+  background: var(--parchment-light);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0.7em 0.9em;
+  box-shadow: inset 0 1px 3px rgba(60, 45, 20, 0.14);
+  transition: box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.input::placeholder {
+  color: var(--ink-faded);
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.input:focus {
+  outline: none;
+  background: var(--paper);
+  box-shadow:
+    inset 0 1px 3px rgba(60, 45, 20, 0.12),
+    0 0 0 2px rgba(92, 99, 64, 0.32);
+}
+
+.button {
+  font-family: var(--font-note);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  padding: 0.7em 1.7em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 var(--ink-faded);
+  transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.15s ease;
+}
+
+.button:hover {
+  background: var(--parchment-light);
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink-faded);
+}
+
+.button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.warning {
+  margin: 10px 0 0;
+  font-family: var(--font-note);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--rust);
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .button {
+    width: 100%;
+  }
+}
